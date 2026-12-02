@@ -1,0 +1,43 @@
+/* All website colours live here. Logo image colours are part of the artwork. */
+:root {
+  --brand-primary: #074bb5;
+  --brand-accent: #04b7a5;
+  --brand-accent-hover: #31d6c1;
+  --brand-accent-ink: #006c63;
+  --ink: #11253b;
+  --muted: #647282;
+  --paper: #ffffff;
+  --surface: #f3f6f7;
+  --surface-blue: #eaf0f6;
+  --surface-accent: color-mix(in srgb, var(--brand-accent) 7%, var(--paper));
+  --surface-primary: color-mix(in srgb, var(--brand-primary) 5%, var(--paper));
+  --page-background: linear-gradient(125deg, var(--surface-primary), var(--paper) 48%, var(--surface-accent));
+  --page-background-soft: linear-gradient(135deg, var(--surface-accent), var(--surface-blue) 50%, var(--surface-primary));
+  --motif-accent: color-mix(in srgb, var(--brand-accent) 15%, transparent);
+  --motif-primary: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  --line: #dce3e8;
+  --night: #071724;
+  --night-raised: #102b3c;
+  --night-text: #f4f8fc;
+  --night-muted: #a4b9c9;
+  --night-line: #294252;
+  --focus: #007fef;
+  --selection: #b7efe4;
+  --shadow: #0717241a;
+  --overlay: #030e1bd9;
+  --header-glass: #fffffff5;
+  --accent-glow: #04b7a530;
+  --accent-soft: #04b7a512;
+  --grid-light: #ffffff06;
+  --orbit-line: #04b7a54a;
+  --panel-light: #e2eced;
+  --panel-mid: #9cb2be;
+  --panel-dark: #4b687b;
+  --panel-edge: #71909f;
+  --panel-door: #c9d8de;
+  --panel-inset: #738e9b;
+  --panel-vent: #a0b5be;
+  --panel-display-frame: #66828e;
+  --panel-display: #082d3a;
+  --panel-wave: #59e7c7;
+}

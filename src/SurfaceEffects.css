@@ -1,0 +1,61 @@
+main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a) {
+  position: relative; isolation: isolate; overflow: clip; border: 1px solid var(--line); border-radius: 5px;
+  background: linear-gradient(135deg, var(--paper), var(--surface-accent)); background-origin: border-box;
+}
+main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a)::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; width: 180px; height: 180px; right: -85px; bottom: -85px; border-radius: 50%;
+  background: var(--motif-accent); border: 18px solid var(--accent-soft); transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+}
+main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a):nth-child(4n + 2) {
+  background: linear-gradient(150deg, var(--paper) 20%, var(--surface-primary));
+}
+main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a):nth-child(4n + 2)::before {
+  right: -100px; bottom: 30px; background: var(--motif-primary); border: 0;
+}
+main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a):nth-child(4n + 3)::before {
+  width: 230px; height: 65px; right: -85px; bottom: 20px; border: 0; border-radius: 0; rotate: -45deg; background: linear-gradient(90deg, transparent, var(--motif-accent));
+}
+main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a):nth-child(4n)::before {
+  background: repeating-radial-gradient(circle at center, transparent 0 17px, var(--motif-primary) 18px 20px, transparent 21px 30px); border: 0; right: -65px; bottom: -65px; width: 220px; height: 220px;
+}
+@media (hover: hover) {
+  main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a):hover::before { transform: scale(1.16) rotate(8deg); }
+}
+main .product-grid .product-card.is-selected { background: linear-gradient(140deg, var(--night), var(--night-raised)); border-color: var(--night-line); }
+main :is(.principle, .value-card, .process-step) { padding: 26px; }
+main .industry-card { padding: 22px; }.industry-card:hover { padding-left: 22px; }
+main :is(.principle p, .value-card p, .process-step p, .scope-card > p, .detail-card p, .industry-project .engineering-list > li, .scope-card .engineering-list > li) { color: var(--ink); }
+.service-list .service-item { padding-inline: 20px; margin-bottom: 12px; border: 1px solid var(--night-line); border-radius: 5px; background: radial-gradient(ellipse at 100% 0, var(--accent-soft), transparent 65%), linear-gradient(120deg, var(--night), var(--night-raised)); }
+.email-form-panel { background: radial-gradient(circle at 100% 0, var(--motif-primary), transparent 30%), linear-gradient(145deg, var(--surface-primary), var(--surface-accent)); border-radius: 5px; }
+.filter-toolbar { background: linear-gradient(110deg, var(--surface-primary), var(--surface-accent)); border: 1px solid var(--line); border-radius: 5px; }
+
+main .inline-link { gap: 16px; max-width: 100%; padding: 12px 17px; border: 1px solid var(--motif-primary); border-radius: 3px; background: linear-gradient(120deg, var(--surface-primary), var(--surface-accent)); color: var(--brand-accent-ink); line-height: 1.6; transition: background .9s, box-shadow .9s; }
+main .inline-link:hover { box-shadow: 0 8px 24px var(--shadow); }
+main :is(.services-section, .contact-section) .inline-link { color: var(--night-text); border-color: var(--orbit-line); background: linear-gradient(120deg, var(--night-raised), var(--night)); }
+
+.industry-select { position: relative; display: grid; align-content: start; gap: 10px; min-width: 0; font-size: var(--font-min); }
+.industry-select-control { position: relative; min-width: 0; }
+.industry-select-trigger { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 13px 15px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; font-size: var(--font-min); text-align: left; }
+.industry-select-trigger > span { flex: 1; min-width: 0; }.industry-select-trigger > .icon { width: 20px; height: 20px; color: var(--brand-accent-ink); flex-shrink: 0; }.industry-select-trigger > .icon:last-child { transition: rotate .7s; }.industry-select-trigger[aria-expanded=true] { border-color: var(--brand-accent); }.industry-select-trigger[aria-expanded=true] > .icon:last-child { rotate: 180deg; }
+.industry-options { position: absolute; z-index: 20; top: calc(100% + 10px); inset-inline: 0; padding: 8px; max-height: min(340px, 45svh, var(--option-space)); overflow-y: auto; overscroll-behavior: contain; background: var(--night); color: var(--night-text); border: 1px solid var(--orbit-line); border-radius: 5px; box-shadow: 0 18px 40px var(--shadow); scrollbar-color: var(--brand-accent) var(--night-raised); animation: industry-options-in .4s ease both; }
+.industry-options.opens-above { top: auto; bottom: calc(100% + 10px); }
+.industry-options [role=option] { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 12px 14px; border: 1px solid transparent; background: transparent; color: var(--night-muted); text-align: left; font-size: var(--font-min); line-height: 1.6; }
+.industry-options [role=option].is-highlighted { color: var(--night-text); background: var(--night-raised); border-color: var(--night-line); }.industry-options [role=option][aria-selected=true] { color: var(--night); background: var(--brand-accent); }.industry-options .icon { width: 19px; height: 19px; }
+@keyframes industry-options-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+
+.contact-detail > a.energy-action {
+  position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; gap: 15px; width: 100%; padding: 17px 18px; margin-top: 14px; border: 1px solid var(--motif-primary); border-radius: 5px; text-decoration: none; font-size: var(--font-min); color: var(--ink);
+  background: linear-gradient(125deg, var(--surface-primary), var(--surface-accent)); transition: border-color .9s, box-shadow .9s, translate .9s;
+}
+.contact-detail > a.energy-action:hover { border-color: var(--brand-accent); box-shadow: 0 12px 28px var(--shadow); translate: 0 -2px; }
+.energy-action-symbol { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; color: var(--brand-accent-ink); background: var(--paper); border: 1px solid var(--line); border-radius: 50%; }
+.energy-action-symbol .icon { width: 22px; height: 22px; }.energy-action-copy { display: grid; gap: 5px; flex: 1; min-width: 0; }.energy-action-copy > span { color: var(--muted); font-size: var(--font-min); }.energy-action-copy > strong { color: var(--ink); font-size: var(--font-min); font-weight: 500; overflow-wrap: anywhere; }.energy-action-arrow { width: 20px; height: 20px; color: var(--brand-accent-ink); }
+.energy-action-trace { position: absolute; pointer-events: none; bottom: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--brand-accent), var(--brand-primary), transparent); transform: scaleX(.15); transform-origin: left; opacity: .5; transition: transform 1.1s, opacity 1.1s; }.energy-action:hover .energy-action-trace, .energy-action:focus-visible .energy-action-trace { transform: scaleX(1); opacity: 1; }
+.energy-click-pulse { position: absolute; pointer-events: none; z-index: -1; left: 20px; top: 50%; width: 55px; height: 55px; margin-top: -27px; border: 2px solid var(--brand-accent); border-radius: 50%; background: var(--motif-accent); opacity: 0; animation: energy-click-charge 1.15s ease-out both; }
+@keyframes energy-click-charge { 0% { opacity: 1; transform: scale(.2); } 50% { opacity: .65; } 100% { opacity: 0; transform: scale(14); } }
+@media (max-width: 760px) {
+  main :is(.principle, .value-card, .process-step) { padding: 22px; } main .industry-card { padding: 20px; }
+}
+@media (max-width: 480px) {
+  .contact-detail > a.energy-action { padding: 15px 12px; gap: 10px; }.energy-action-symbol { width: 32px; height: 32px; }.energy-action-symbol .icon { width: 19px; height: 19px; }.energy-action-arrow { width: 18px; height: 18px; }.service-list .service-item { padding-inline: 14px; }
+}

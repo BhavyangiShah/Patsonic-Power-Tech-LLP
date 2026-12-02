@@ -1,0 +1,25 @@
+.site-header { transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+.site-header[data-footer-visible=true]:not([data-menu-open=true]):not(:has(:focus-visible)) { transform: translateY(-100%); }
+.main-nav { gap: 20px; }.main-nav > a { white-space: nowrap; }
+.nav-group.active > .nav-link { color: var(--brand-accent-ink); }.nav-group.active > .nav-link::after { transform: scaleX(1); }
+.site-dropdown { display: block; padding: 28px; max-height: calc(100svh - 115px); overflow-y: auto; }
+.compact-dropdown { width: 350px; left: auto; transform: none; padding: 16px; }
+.menu-overview { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 0 0 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.menu-overview strong { display: block; margin-top: 10px; font-size: 26px; font-weight: 500; letter-spacing: -.5px; }.menu-overview > .icon { color: var(--brand-accent-ink); width: 30px; height: 30px; }
+.portfolio-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.submenu-column { min-width: 0; }.submenu-column > a:first-child { display: flex; align-items: flex-start; gap: 10px; font-size: 18px; font-weight: 500; padding-block: 12px; line-height: 1.5; }.submenu-column > a > .icon { width: 20px; height: 20px; color: var(--brand-accent-ink); margin-top: 3px; }.submenu-column > a > .icon:last-child { margin-left: auto; width: 16px; }
+.submenu-links .submenu-column + .submenu-column { border-top: 1px solid var(--line); }.submenu-links .submenu-column > a { padding: 16px 10px; font-size: var(--font-min); }
+.product-detail-menu { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }.product-detail-menu a, .family-overview-link { display: flex; align-items: center; gap: 10px; font-size: var(--font-min); color: var(--muted); line-height: 1.65; padding-block: 9px; transition: color .8s, translate .8s; }
+.product-detail-menu a:hover, .family-overview-link:hover, .submenu-column a.active { color: var(--brand-accent-ink); }.product-detail-menu a:hover { translate: 3px 0; }.submenu-column a[aria-current=page] { text-decoration: underline; text-underline-offset: 5px; }.family-menu-link { border-bottom: 1px solid var(--line); }.family-overview-link .icon { width: 18px; }
+.site-dropdown.is-open .submenu-column { animation: menu-item-in .85s cubic-bezier(.22, 1, .36, 1) calc(var(--menu-order) * .08s + .1s) both; }
+.internal-navigation { background: var(--surface); border-bottom: 1px solid var(--line); }.internal-navigation > .container { display: flex; align-items: center; gap: 24px; padding-block: 22px; }.internal-nav-label { flex-shrink: 0; font-size: var(--font-min); color: var(--muted); }
+.internal-navigation ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; list-style: none; padding: 0; margin: 0; }.internal-navigation a { display: inline-flex; align-items: center; gap: 8px; padding-block: 8px; font-size: var(--font-min); line-height: 1.6; }.internal-navigation a.active { color: var(--brand-accent-ink); text-decoration: underline; text-underline-offset: 6px; }.internal-nav-back { margin-left: auto; flex-shrink: 0; color: var(--brand-accent-ink); }.internal-nav-back .icon { width: 18px; }
+@media (min-width: 1181px) and (max-width: 1450px) { .header-inner { gap: 18px; }.header-inner > .brand { width: 190px; }.main-nav { gap: 16px; }.button-header { padding-inline: 14px; gap: 12px; margin-left: 0; } }
+@media (max-width: 1180px) {
+  .main-nav { gap: 0; }.main-nav > a { white-space: normal; }.site-dropdown { display: grid; grid-template-columns: 1fr; grid-template-rows: 0fr; max-height: none; padding: 0; overflow: hidden; width: 100%; }
+  .site-dropdown.is-open { grid-template-rows: 1fr; }.dropdown-content { min-height: 0; overflow: hidden; }.menu-overview { padding: 24px 12px; margin-bottom: 0; }.menu-overview strong { font-size: 23px; }.menu-overview .eyebrow { letter-spacing: 0; }.portfolio-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 24px; }.submenu-column > a:first-child { font-size: var(--font-min); }.submenu-links { padding-left: 12px; }
+  .internal-navigation > .container { flex-wrap: wrap; gap: 10px 24px; }.internal-nav-label { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .portfolio-columns { grid-template-columns: 1fr; gap: 22px; }.product-detail-menu { padding-left: 30px; }.family-overview-link { padding-left: 30px; }.internal-navigation ul { gap: 4px 18px; }.internal-navigation > .container { padding-block: 18px; }.internal-nav-back { margin-left: 0; }
+}
