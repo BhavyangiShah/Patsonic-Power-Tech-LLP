@@ -1,7 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { isNavigationActive, navigation } from '../content/navigation'
 import { ArtworkBrand, Icon } from './EngineeringArt'
+
+const mobileQuery = '(max-width: 1180px)'
+function subscribeMobile(callback) {
+  const media = matchMedia(mobileQuery)
+  media.addEventListener('change', callback)
+  return () => media.removeEventListener('change', callback)
+}
+const isMobile = () => matchMedia(mobileQuery).matches
+const serverMobile = () => false
 
 export default function SiteNavigation({ onEnquire }) {
   const { pathname } = useLocation()
@@ -9,7 +18,7 @@ export default function SiteNavigation({ onEnquire }) {
   const [openGroup, setOpenGroup] = useState(null)
   const [motionReady, setMotionReady] = useState(false)
   const [footerVisible, setFooterVisible] = useState(false)
-  const [mobile, setMobile] = useState(() => matchMedia('(max-width: 1180px)').matches)
+  const mobile = useSyncExternalStore(subscribeMobile, isMobile, serverMobile)
   const [route, setRoute] = useState(pathname)
   const headerRef = useRef(null), toggleRef = useRef(null), groupRefs = useRef({})
   if (route !== pathname) {
@@ -33,8 +42,8 @@ export default function SiteNavigation({ onEnquire }) {
       if (openGroup) { setOpenGroup(null); groupRefs.current[openGroup].focus() }
       else if (menuOpen) { setMenuOpen(false); toggleRef.current.focus() }
     }
-    const media = matchMedia('(max-width: 1180px)')
-    const resize = () => { setMobile(media.matches); setMotionReady(false); setMenuOpen(false); setOpenGroup(null) }
+    const media = matchMedia(mobileQuery)
+    const resize = () => { setMotionReady(false); setMenuOpen(false); setOpenGroup(null) }
     document.addEventListener('pointerdown', outside)
     document.addEventListener('keydown', escape)
     media.addEventListener('change', resize)
