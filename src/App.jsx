@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { ControlArt, Icon, PanelArt, SolutionArtwork } from './components/EngineeringArt'
 import SiteNavigation from './components/SiteNavigation'
 import SiteFooter from './components/SiteFooter'
-import { contact, productFamilies, routeTitles } from './content/siteData'
+import { contact, productFamilies } from './content/siteData'
+import { getSeo, homeFaqs } from './content/seo'
 import SiteRoutes from './pages/SitePages'
 import { createEmailLink, openEmailDraft } from './utils/email'
 import './App.css'
@@ -83,7 +84,7 @@ function Solutions({ onProduct }) {
       <div className="product-preview" id={previewId} data-motion-region><div className="preview-topline"><span>PATSONIC'S SOLUTION LAB</span><span>0{selected + 1} / 04</span></div><div className="preview-artwork">{products.map((product, index) => <div className={`solution-visual ${selected === index ? 'is-selected' : ''}`} key={product.id} aria-hidden={selected !== index}><SolutionArtwork index={index} /></div>)}</div><div className="preview-caption"><span>{products[selected].category}</span><Icon name={products[selected].icon} /></div><p className="preview-note">Interactive concept / not a product specification</p><div className="preview-switches" role="group" aria-label="Select solution concept">{products.map((product, index) => <button key={product.id} aria-label={`Show ${product.name} concept`} aria-pressed={selected === index} onClick={() => setSelected(index)}>0{index + 1}<Icon name={product.icon} /></button>)}</div></div>
       <div className="product-grid">{products.map((product, index) => <article className={`product-card ${selected === index ? 'is-selected' : ''}`} id={product.id} key={product.id} onPointerEnter={(event) => { if (event.pointerType === 'mouse') setSelected(index) }} onFocusCapture={() => setSelected(index)} data-reveal><button className="product-select" aria-label={`Preview ${product.name}`} aria-pressed={selected === index} aria-controls={previewId} onClick={() => setSelected(index)}><span className="card-top"><span className="card-number">0{index + 1}</span><Icon name={product.icon} /></span><span className="card-category">{product.category}</span><span className="product-name">{product.name}</span></button><p className="product-tags">{product.tags}</p><button className="card-action" onClick={() => onProduct(product)} aria-label={`Explore ${product.name}`}>Explore solution <Icon name="diagonal" /></button></article>)}</div>
     </div>
-    <p className="solution-hint"><span className="status-dot" /> Hover, focus, or tap a solution to explore its concept.</p><Link className="inline-link" to="/products">See the complete solution range <Icon name="diagonal" /></Link>
+    <Link className="inline-link" to="/products">See the complete solution range <Icon name="diagonal" /></Link>
   </div></section>
 }
 
@@ -121,6 +122,7 @@ function HomePage({ onEnquire, onProduct, paused }) {
     <section className="section industries-section" id="industries" aria-labelledby="industries-title"><div className="container"><div className="section-heading" data-reveal><div><span className="eyebrow"><span /> MADE FOR YOUR WORLD</span><h2 id="industries-title">Many industries.<br /><em>Shared possibilities.</em></h2></div><p>Different processes. Different priorities. Explore the role power and automation could play in your world.</p></div><div className="industry-grid">{industries.map(([name, icon, slug], index) => <Link key={name} className="industry-card" data-reveal to={`/projects?industry=${slug}`}><span className="industry-index">0{index + 1}</span><Icon name={icon} /><span>{name}</span><Icon name="diagonal" /></Link>)}</div></div></section>
     <section className="section process-section" id="process" aria-labelledby="process-title"><div className="container"><div className="section-heading" data-reveal><div><span className="eyebrow"><span /> THE WAY FORWARD</span><h2 id="process-title">An idea is just<br /><em>the beginning.</em></h2></div><p>A considered approach, with your application at the centre of every step.</p></div><div className="process-grid">{[['Understand', 'Your application. Your challenges. Your goals.'], ['Engineer', 'Consider the system, the details, and the possibilities.'], ['Connect', 'Bring the right power and control elements together.'], ['Move forward', 'Define the next steps with clarity and purpose.']].map(([title, text], index) => <div className="process-step" key={title} data-reveal><span className="process-dot">0{index + 1}<Icon name="diagonal" /></span><h3>{title}</h3><p>{text}</p></div>)}</div></div></section>
     <Gallery />
+    <section className="section page-surface"><div className="container"><div className="section-heading"><div><span className="eyebrow"><span /> COMMON QUESTIONS</span><h2>Clear answers.<br /><em>Better connections.</em></h2></div></div><div className="faq-list">{homeFaqs.map(({ question, answer }) => <details className="faq-item" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
     <section className="contact-section" id="contact" aria-labelledby="contact-title"><div className="container contact-layout" data-reveal><div><span className="eyebrow">05 / YOUR NEXT CONNECTION</span><h2 id="contact-title">You bring<br />the <em>what if.</em><br />Let's build next.</h2><p>Big question or first idea. The next connection starts here.</p><Link className="inline-link" to="/contact">Find the team in Vadodara <Icon name="diagonal" /></Link></div><button className="contact-circle" onClick={onEnquire}><Icon name="diagonal" /><span>LET'S MAKE<br />IT POSSIBLE</span></button></div></section>
   </>
 }
@@ -220,9 +222,30 @@ function App() {
   const openEnquiry = () => setActiveDialog({ type: 'enquiry' })
 
   useEffect(() => {
-    const title = routeTitles[pathname] || 'Page not found'
-    document.title = `${title} | Patsonic Power Tech LLP`
-    document.querySelector('meta[name="description"]').content = `${title}. Electrical power distribution, industrial automation and connected engineering from Patsonic Power Tech LLP, Vadodara.`
+    const seo = getSeo(pathname)
+    document.title = seo.title
+    document.querySelector('meta[name="description"]').content = seo.description
+    document.querySelector('meta[name="robots"]').content = seo.robots
+    const existing = document.querySelector('link[rel="canonical"]')
+    if (seo.canonical) {
+      const canonical = existing || document.head.appendChild(document.createElement('link'))
+      canonical.rel = 'canonical'
+      canonical.href = seo.canonical
+    } else existing?.remove()
+    document.querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]').forEach((tag) => tag.remove())
+    for (const [key, value] of Object.entries(seo.social || {})) {
+      const element = document.createElement('meta')
+      element.setAttribute(key.startsWith('og:') ? 'property' : 'name', key)
+      element.content = value
+      document.head.appendChild(element)
+    }
+    const schema = document.querySelector('script[data-seo-schema]')
+    if (seo.schema) {
+      const element = schema || document.head.appendChild(document.createElement('script'))
+      element.type = 'application/ld+json'
+      element.dataset.seoSchema = ''
+      element.textContent = JSON.stringify(seo.schema).replaceAll('<', '\\u003c')
+    } else schema?.remove()
     const frame = requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'instant' })
       document.querySelector('#main h1')?.focus({ preventScroll: true })

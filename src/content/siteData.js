@@ -23,7 +23,7 @@ export const productFamilies = [
   },
   {
     slug: 'automation-drives', id: 'automation', name: 'Automation & drives', category: 'INTELLIGENT CONTROL', icon: 'circuit', art: 1,
-    title: 'Intelligence in every cycle.', image: 'automation.jpg', source: 'automation-drives',
+    title: 'Intelligence in every cycle.', image: 'industrial-automation-control-room-reference.jpg', imageAlt: 'Industrial control room screens, previous portfolio reference', source: 'automation-drives',
     intro: 'Connect PLC, DCS, HMI, SCADA and variable-speed drives into a control system that fits the way your process works.',
     body: 'Industrial machines need control strategies that adapt to their application. The engineering scope brings together hardware, software, visualization and communication, from a standalone machine to a plant-wide control system.',
     features: ['Application-specific hardware and software', 'Control-system modernization and integration', 'Centralized and distributed I/O architectures', 'Process visualization and operator interfaces', 'Drive speed, torque and power matching', 'Commissioning, training and ongoing support'],
@@ -83,7 +83,7 @@ export const productDetails = [
     features: ['Copper or aluminium conductor requirements', 'Indoor and outdoor arrangements', 'Equipment and panel interfaces', 'Mechanical support and installation planning'],
   },
   {
-    slug: 'dcs-systems', family: 'automation-drives', name: 'DCS systems', label: 'DISTRIBUTED CONTROL', image: 'automation.jpg',
+    slug: 'dcs-systems', family: 'automation-drives', name: 'DCS systems', label: 'DISTRIBUTED CONTROL', image: 'industrial-automation-control-room-reference.jpg', imageAlt: 'Industrial control room screens, previous portfolio reference',
     intro: 'Build a process-control architecture around plant availability and the way field signals are distributed.',
     paragraphs: ['Distributed control systems connect process control, field I/O and operator information. Architecture is selected with the process, operational requirements and integration boundaries in mind.', 'The previous portfolio covers standalone and hot-redundant DCS arrangements, with remote, centralized and zone-based I/O configurations.'],
     features: ['Standalone or redundant architecture', 'Remote, centralized and zone I/O', 'Process-control configuration', 'Integration, commissioning and operator support'],

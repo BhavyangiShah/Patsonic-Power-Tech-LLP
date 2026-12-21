@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import logo from '../../Logo_rb.png'
+import logo from '../assets/patsonic-logo.png'
 
 export function Icon({ name = 'arrow', className = '', ...props }) {
   const paths = {

@@ -25,5 +25,6 @@ export const navigation = [
 ]
 
 export function isNavigationActive(item, pathname) {
-  return pathname === item.path || item.children?.some((child) => isNavigationActive(child, pathname)) || false
+  const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
+  return path === item.path || item.children?.some((child) => isNavigationActive(child, path)) || false
 }

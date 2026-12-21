@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
+    "test:seo": "node --test scripts/seo.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

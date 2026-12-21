@@ -20,19 +20,57 @@ Open the local URL printed by Vite. Run commands from the project root.
 ```sh
 npm run lint
 npm run build
+npm run test:seo
 npm run preview
 ```
 
-The production build is generated in `dist`. Deploy its contents to a static
-web host. The Vite development server is used for local development; WAMP is
-not required to run it.
+The production build in `dist` contains pre-rendered HTML for every page, a
+sitemap, robots.txt, llms.txt and a 404 page. Deploy **the contents of dist**
+at the root of `https://www.patsonicpowertech.com/`; this site's canonical
+domain, root paths and sitemap are not configured for subdirectory hosting.
+`npm run build` first builds the Vite client and then pre-renders the routes.
 
-Routing uses `HashRouter`: for example, `/#/products/lv-switchboards`.
-Deep links and refresh work on static hosts without server rewrite rules.
-For a WAMP preview, deploy the built `dist` contents rather than the source.
-Set Vite's `base` before building if using a subdirectory. Hash-based routes
-have SEO limitations; if clean, independently indexed URLs become a launch
-requirement, use prerendering or an appropriate server routing setup.
+Routing uses clean paths such as `/products/lv-switchboards/`. A static host
+must serve each generated directory's `index.html`, redirect a directory URL
+without its trailing slash to the trailing-slash version, and return a real
+HTTP 404 with `404.html` for unknown paths (not a catch-all HTTP 200). Old
+`/#/...` links are converted in the browser without losing search filters or
+section anchors; fragments cannot be redirected by the server.
+
+The included `.htaccess` supplies Apache's 404 page and long-lived caching
+for hashed assets when `mod_headers` and `AllowOverride` permit it. On other
+hosts configure equivalents. Do not cache HTML, robots.txt or the sitemap
+immutably. Redirect HTTP and the non-www hostname to the canonical HTTPS
+www hostname at the host; verify these redirects and response codes after
+deployment. The Vite preview server's SPA fallback is not a production 404 test.
+
+### Search and AI discovery
+
+`src/content/seo.js` owns page titles, descriptions, canonical URLs, social
+metadata, visible homepage FAQ content and JSON-LD. Product FAQ content and
+related links live in `src/content/productGuidance.js`. Update these when adding pages or
+changing verified business information. Product markup describes existing
+product pages without inventing prices, stock, ratings or offers. FAQ markup
+matches visible FAQ content; neither it nor `llms.txt` guarantees a rich result
+or AI citation. Google does not use llms.txt as a search ranking signal.
+The [keyword strategy and 24-page audit](docs/keyword-strategy.md) documents
+intent mapping, evidence gaps, crawler tradeoffs and external next steps.
+
+The robots policy permits search crawlers through the wildcard group while
+disallowing GPTBot, ClaudeBot, CCBot and Google-Extended. Google-Extended's
+opt-out also restricts grounding outside Google Search, including some Gemini
+uses; change that policy if that tradeoff is not desired. robots.txt is a
+crawler preference, not a guarantee against third-party collection. Do not
+block JavaScript, CSS, images, search bots or the generated pages in the CDN.
+
+Before launch, confirm the legal business identity, address, phone, email,
+map, offerings and rights to the legacy photographs. The existing contact
+details and photographs are carried over from the previous website and are
+not independently verified. Deploy, verify the live URLs and structured
+data, set up Google Search Console and Bing Webmaster Tools, submit
+`https://www.patsonicpowertech.com/sitemap.xml`, and maintain the Google
+Business Profile using verified information. Crawling and indexing are not
+guaranteed. Test real-user Core Web Vitals after deployment.
 
 ## Pages and content
 
@@ -60,8 +98,13 @@ are not presented as verified completed-project case studies.
 
 ### Replaceable photographs and PNG branding
 
-The supplied transparent `Logo_rb.png` is used for the header, footer and all
-branded engineering visuals. `ArtworkBrand` in `src/components/EngineeringArt.jsx`
+The supplied transparent `Logo_rb.png` is the source for the smaller
+`src/assets/patsonic-logo.png` used for the header, footer and branded visuals.
+Regenerate the optimized image when the original logo changes.
+Also replace `public/images/patsonic-power-tech-logo.png` for social previews
+and organization markup; update the social-image dimensions in
+`src/content/seo.js` if they change.
+`ArtworkBrand` in `src/components/EngineeringArt.jsx`
 crops transparent margins with an SVG viewBox, preserving the original artwork
 and its proportions. Symbol-only placements crop the same image. Small panels
 use a theme-controlled light surface for contrast. The favicon retains `Logo.png`.
@@ -89,10 +132,13 @@ The dark footer shares the navigation data and includes a contact invitation,
 grouped links, business contacts, directions, a project-brief action, back-to-top
 navigation and the MONTS credit. All styling uses the central theme tokens.
 
-There are 24 locally hosted reference photographs in `public/images/legacy`.
+Locally hosted reference photographs are in `public/images/legacy`.
 Replace an image at the same filename or change its entry in
 `src/content/siteData.js`; update its description/caption in the page where
-necessary. No old-site image hotlinks are required at runtime. The careers
+necessary. The automation control-room reference uses the descriptive
+`industrial-automation-control-room-reference.jpg` filename; the original
+`automation.jpg` remains for compatibility and is no longer used by the pages.
+No old-site image hotlinks are required at runtime. The careers
 page includes an explicit space for an approved current team photograph.
 Confirm permission to reuse every legacy photograph before launch.
 
@@ -233,6 +279,5 @@ and use approved copyright/licensing notices for legal protection.
 - Confirm actual products, ratings, service scope, contacts and career details.
 - Replace reference photographs with approved current images and confirm rights.
 - Connect a real submission service only if automatic enquiries are required.
-- Replace prototype search metadata and remove `noindex, nofollow` only after
-  content is approved.
-- Configure Vite's `base` if deploying under a subdirectory rather than a domain root.
+- Review the indexable page metadata and structured data after approving content.
+- Deploy at the canonical domain root and complete the search setup above.
