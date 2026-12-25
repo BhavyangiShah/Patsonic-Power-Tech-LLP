@@ -1,0 +1,386 @@
+.mii-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.mii-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 720 / 383;
+  isolation: isolate;
+}
+
+.mii-ground {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(17, 37, 59, 0.22), transparent 72%);
+  pointer-events: none;
+  animation: mii-ground-pulse 6.4s ease-in-out infinite;
+}
+
+/* Slow, dignified breathing surge and head lift */
+.mii-lion-actor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 42% 92%;
+  animation: mii-roar-motion 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.mii-lion-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: brightness(1.06) contrast(1.16) saturate(1.18) drop-shadow(0 6px 14px rgba(17, 37, 59, 0.12));
+}
+
+/* Ultra-smooth gradual crossfade sequence: CLOSED -> MID -> OPEN -> MID -> CLOSED */
+.mii-frame-closed {
+  opacity: 1;
+  animation: mii-cel-closed 6.4s ease-in-out infinite;
+}
+
+.mii-frame-mid {
+  opacity: 0;
+  animation: mii-cel-mid 6.4s ease-in-out infinite;
+}
+
+.mii-frame-open {
+  opacity: 0;
+  animation: mii-cel-open 6.4s ease-in-out infinite;
+}
+
+.mii-sheen-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.mii-sheen-layer::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 48%,
+    rgba(255, 255, 255, 0.08) 60%,
+    transparent 100%
+  );
+  animation: mii-sheen-sweep 10s ease-in-out infinite;
+}
+
+/* Exact circular cutout center measured from lion PNG: (50.00%, 48.62%) */
+.mii-chakra-slot {
+  position: absolute;
+  left: 50.00%;
+  top: 48.62%;
+  width: 10.8%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mii-chakra {
+  width: 96%;
+  height: 96%;
+  display: block;
+  transform-origin: center;
+  filter: brightness(1.08) contrast(1.14);
+  animation: mii-chakra-spin 28s linear infinite;
+}
+
+/* Slow, graceful acoustic roar arcs drifting smoothly from the fangs */
+.mii-roar-waves {
+  position: absolute;
+  left: 88%;
+  top: 44%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-6%, -50%) rotate(-4deg);
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.mii-arc {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 10px 60px;
+}
+
+.mii-arc-glow {
+  stroke: rgba(255, 153, 51, 0.3);
+  stroke-width: 12;
+  filter: blur(4px);
+  animation: mii-arc-burst 6.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.mii-arc-1 {
+  stroke: #ff8c1a;
+  stroke-width: 4.5;
+  animation: mii-arc-burst 6.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.mii-arc-2 {
+  stroke: #0d47b8;
+  stroke-width: 3.6;
+  animation: mii-arc-burst 6.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s infinite;
+}
+
+.mii-arc-3 {
+  stroke: #139407;
+  stroke-width: 2.8;
+  animation: mii-arc-burst 6.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s infinite;
+}
+
+.mii-wordmark {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.mii-word {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.mii-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, filter;
+  animation: mii-letter-pop 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(var(--i) * 0.085s);
+}
+
+.mii-saffron {
+  color: #f07b0a;
+  --glow: rgba(240, 123, 10, 0.4);
+}
+
+.mii-navy {
+  color: #0d47b8;
+  --glow: rgba(13, 71, 184, 0.38);
+}
+
+.mii-green {
+  color: #139407;
+  --glow: rgba(19, 148, 7, 0.38);
+}
+
+.mii-tri-rule {
+  position: relative;
+  display: block;
+  width: 196px;
+  max-width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0%,
+    #ff9933 33.3%,
+    #0d47b8 33.3%,
+    #0d47b8 66.6%,
+    #139407 66.6%,
+    #139407 100%
+  );
+  opacity: 0.95;
+}
+
+.mii-tri-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: translateX(-120%);
+  animation: mii-rule-surge 6.4s ease-in-out infinite;
+}
+
+/* Smooth gradual mouth open/close crossfade */
+@keyframes mii-cel-closed {
+  0%, 24%, 80%, 100% { opacity: 1; }
+  36%, 68% { opacity: 0; }
+}
+
+@keyframes mii-cel-mid {
+  0%, 22%, 44%, 60%, 82%, 100% { opacity: 0; }
+  32%, 38%, 66%, 72% { opacity: 1; }
+}
+
+@keyframes mii-cel-open {
+  0%, 34%, 72%, 100% { opacity: 0; }
+  43%, 62% { opacity: 1; }
+}
+
+/* Slow majestic inhale -> gentle roar surge & head lift -> calm settle */
+@keyframes mii-roar-motion {
+  0%, 18%, 84%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translate(-1.5px, 1px) rotate(0.35deg) scale(0.996, 0.992);
+  }
+  45%, 60% {
+    transform: translate(2.5px, -2.5px) rotate(-1.1deg) scale(1.018, 1.018);
+  }
+  72% {
+    transform: translate(0.8px, -0.8px) rotate(-0.3deg) scale(1.005);
+  }
+}
+
+@keyframes mii-ground-pulse {
+  0%, 18%, 84%, 100% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+  30% {
+    transform: scaleX(1.03);
+    opacity: 0.9;
+  }
+  45%, 60% {
+    transform: scaleX(0.93);
+    opacity: 0.58;
+  }
+}
+
+/* Graceful expanding roar wave arcs synced softly with the peak roar */
+@keyframes mii-arc-burst {
+  0%, 36% {
+    opacity: 0;
+    transform: translate(-4px, 0) scale(0.45);
+  }
+  48% {
+    opacity: 0.88;
+    transform: translate(6px, 0) scale(0.88);
+  }
+  66% {
+    opacity: 0.42;
+    transform: translate(24px, 0) scale(1.3);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: translate(38px, 0) scale(1.56);
+  }
+}
+
+@keyframes mii-chakra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mii-sheen-sweep {
+  0%, 12% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.95;
+  }
+  54%, 100% {
+    transform: translateX(520%);
+    opacity: 0;
+  }
+}
+
+/* Smooth, slow left-to-right letter rise synchronized with the roar */
+@keyframes mii-letter-pop {
+  0%, 36%, 76%, 100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1) drop-shadow(0 0 0 transparent);
+  }
+  48% {
+    transform: translateY(-4.5px) scale(1.13);
+    filter: brightness(1.14) drop-shadow(0 4px 7px var(--glow));
+  }
+  60% {
+    transform: translateY(0.5px) scale(0.99);
+    filter: brightness(1.03) drop-shadow(0 1px 2px var(--glow));
+  }
+}
+
+/* Smooth tricolor underline sheen following the letter wave */
+@keyframes mii-rule-surge {
+  0%, 36% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  46% {
+    opacity: 0.95;
+  }
+  76%, 100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .mii-badge {
+    max-width: 260px;
+  }
+  .mii-wordmark {
+    font-size: 18px;
+    letter-spacing: 1.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mii-lion-actor,
+  .mii-ground,
+  .mii-chakra,
+  .mii-arc,
+  .mii-sheen-layer::before,
+  .mii-frame-closed,
+  .mii-frame-mid,
+  .mii-letter,
+  .mii-tri-rule::after {
+    animation: none !important;
+  }
+  .mii-frame-open {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .mii-frame-closed,
+  .mii-frame-mid {
+    opacity: 0 !important;
+  }
+}

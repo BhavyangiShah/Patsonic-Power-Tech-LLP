@@ -1,2 +1,3 @@
-export const companyEmail = 'info@parasmaniswitchtech.com'
-export const purchaseEmail = 'purchase@parasmaniswitchtech.com'
+export const companyEmail = 'sales@patsonicpowertech.com'
+export const infoEmail = 'info@patsonicpowertech.com'
+export const purchaseEmail = 'purchase@patsonicpowertech.com'

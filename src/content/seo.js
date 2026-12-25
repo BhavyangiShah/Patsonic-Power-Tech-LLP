@@ -1,4 +1,5 @@
 import { contact, productDetails, productFamilies } from './siteData'
+import { catalogCategories, partnerBrands, projectShowcases } from './catalogData'
 import { productGuidance } from './productGuidance'
 
 export const siteUrl = 'https://www.patsonicpowertech.com'
@@ -9,12 +10,16 @@ const pages = {
   '/': ['Electrical Panels & Industrial Automation in Vadodara', 'Explore electrical control panels, industrial automation and integrated engineering solutions from Patsonic Power Tech LLP in Vadodara, Gujarat.'],
   '/about': ['Electrical Engineering Company in Vadodara', 'Learn about Patsonic Power Tech LLP and its application-led approach to electrical panels, industrial automation and project support.'],
   '/about/leadership': ['Our Leadership', 'Meet the leadership associated with the company’s electrical engineering, project execution and plant maintenance background.'],
+  '/about/manufacturing': ['Manufacturing Excellence & Quality Certification', 'Explore Patsonic Power Tech LLP’s 7-stage manufacturing, inspection, FAT validation, and IS / IEC quality practices.'],
+  '/about/brochure': ['Company Brochure', 'View and download the official Patsonic Power Tech LLP company brochure covering products, manufacturing, global reach, and clients.'],
+  '/turnkey-solution': ['End-to-End Turnkey Project Solutions', 'End-to-end HT/LT panels, transformers, DG sets, busducts, cable trays, automation, EMS, installation, and commissioning from one team.'],
   '/products': ['Electrical Panels & Automation Solutions', 'Explore LV switchboards, industrial automation, turnkey engineering and component requirements for electrical and control systems.'],
   '/services': ['Electrical & Industrial Automation Services', 'Explore engineering, software, commissioning, training, energy review and maintenance support for electrical and automation systems.'],
   '/services/consultancy': ['Electrical Engineering & Consultancy', 'Explore electrical engineering and consultancy for industrial, commercial and residential applications, from requirements to coordinated design.'],
   '/services/industrial': ['Industrial Automation Services & Support', 'Explore industrial automation engineering, software development, commissioning, training and maintenance support.'],
-  '/projects': ['Industrial Applications & Sectors', 'Explore reference applications for power distribution, automation and control across manufacturing, process and material-handling industries.'],
-  '/gallery': ['Electrical Panel & Automation Reference Gallery', 'View replaceable reference photographs of switchboards, automation panels and engineering work from the previous company portfolio.'],
+  '/projects': ['Featured Project Case Studies', 'Explore real export and turnkey automation projects executed by Patsonic Power Tech LLP, including IGG Uganda and Naveen Fluorine Surat.'],
+  '/industries': ['Industries We Serve & Applications', 'Explore reference applications for power distribution, automation and control across manufacturing, process and material-handling industries.'],
+  '/gallery': ['Electrical Panel & Automation Gallery', 'Explore photographs of switchboards, automation panels and engineering work by Patsonic Power Tech LLP.'],
   '/careers': ['Engineering Careers & Expressions of Interest', 'Share an expression of interest in electrical engineering, automation, site support or technical coordination with Patsonic Power Tech LLP.'],
   '/contact': ['Contact Patsonic Power Tech LLP in Vadodara', 'Contact Patsonic Power Tech LLP in Makarpura GIDC, Vadodara for electrical panel, industrial automation and project enquiries.'],
 }
@@ -23,7 +28,7 @@ const familyTitles = {
   'lv-switchboards': 'LV Switchboards & Electrical Control Panels',
   'automation-drives': 'Industrial Automation & Drives',
   'turnkey-solutions': 'Turnkey Electrical & Automation Solutions',
-  'industrial-components': 'Industrial Drives, Wiring & Sensors',
+  'industrial-components': 'Authorized Partner Components — ADCAB & Neptune',
 }
 for (const item of productFamilies) {
   pages[`/products/${item.slug}`] = [familyTitles[item.slug], item.intro]
@@ -41,6 +46,19 @@ const detailMetadata = {
 }
 for (const item of productDetails) {
   pages[`/products/${item.family}/${item.slug}`] = detailMetadata[item.slug]
+}
+for (const cat of catalogCategories) {
+  pages[`/catalog/${cat.slug}`] = [`${cat.name} Range`, cat.intro]
+  for (const item of cat.items) {
+    const itemTitle = item.name === cat.name ? `${item.name} Overview & Features` : `${item.name} — ${cat.name}`
+    pages[`/catalog/${cat.slug}/${item.slug}`] = [itemTitle, item.description]
+  }
+}
+for (const brand of partnerBrands) {
+  pages[`/partners/${brand.slug}`] = [`${brand.name} Authorized Partner Products`, brand.intro]
+}
+for (const proj of projectShowcases) {
+  pages[`/projects/${proj.slug}`] = [`${proj.shortTitle}`, proj.summary]
 }
 
 export const seoPaths = Object.keys(pages)
@@ -61,7 +79,8 @@ export function getSeo(pathname) {
   const url = canonicalUrl(path)
   const organization = {
     '@type': 'LocalBusiness', '@id': `${siteUrl}/#organization`, name: brand,
-    url: `${siteUrl}/`, logo: socialImage, email: contact.email, telephone: contact.enquiry[0].replaceAll(' ', ''),
+    url: `${siteUrl}/`, logo: socialImage, email: contact.email,
+    ...(contact.enquiry[0] ? { telephone: contact.enquiry[0].replaceAll(' ', '') } : {}),
     address: { '@type': 'PostalAddress', streetAddress: `${contact.address[0]}, ${contact.address[1]}`, addressLocality: 'Vadodara', addressRegion: 'Gujarat', postalCode: '390010', addressCountry: 'IN' },
     hasMap: contact.map,
   }
@@ -71,14 +90,37 @@ export function getSeo(pathname) {
     const breadcrumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl('/') }]
     const parent = segments.length > 1 ? `/${segments.slice(0, -1).join('/')}` : ''
     const family = productFamilies.find((item) => parent === `/products/${item.slug}`)
-    if (parent && pages[parent]) breadcrumbs.push({ '@type': 'ListItem', position: 2, name: family?.name || (parent === '/products' ? 'Solutions' : parent === '/about' ? 'About' : 'Services'), item: canonicalUrl(parent) })
-    const currentProduct = productDetails.find((item) => path === `/products/${item.family}/${item.slug}`) || productFamilies.find((item) => path === `/products/${item.slug}`)
-    const labels = { '/about': 'About the company', '/about/leadership': 'Our leadership', '/products': 'Our solutions', '/services': 'Our services', '/services/consultancy': 'Engineering & consultancy', '/services/industrial': 'Industrial services', '/projects': 'Projects & industries', '/gallery': 'Product gallery', '/careers': 'Careers', '/contact': 'Contact' }
-    breadcrumbs.push({ '@type': 'ListItem', position: breadcrumbs.length + 1, name: currentProduct?.name || labels[path], item: url })
+    const catParent = catalogCategories.find((c) => parent === `/catalog/${c.slug}`)
+    const catItem = catParent?.items.find((i) => path === `/catalog/${catParent.slug}/${i.slug}`)
+    if (parent && pages[parent]) {
+      breadcrumbs.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: family?.name || catParent?.name || (parent === '/products' ? 'Solutions' : parent === '/about' ? 'About' : 'Services'),
+        item: canonicalUrl(parent),
+      })
+    }
+    const currentProduct = productDetails.find((item) => path === `/products/${item.family}/${item.slug}`) || productFamilies.find((item) => path === `/products/${item.slug}`) || catItem
+    const currentProject = projectShowcases.find((p) => path === `/projects/${p.slug}`)
+    const labels = {
+      '/about': 'About the company', '/about/leadership': 'Our leadership',
+      '/about/manufacturing': 'Manufacturing & Quality', '/about/brochure': 'Brochure',
+      '/products': 'Our solutions', '/turnkey-solution': 'Turnkey Solution',
+      '/services': 'Our services', '/services/consultancy': 'Engineering & consultancy',
+      '/services/industrial': 'Industrial services', '/projects': 'Projects',
+      '/industries': 'Industries We serve',
+      '/gallery': 'Product gallery', '/careers': 'Careers', '/contact': 'Contact',
+      ...Object.fromEntries(catalogCategories.map((c) => [`/catalog/${c.slug}`, c.name])),
+      ...Object.fromEntries(partnerBrands.map((b) => [`/partners/${b.slug}`, b.name])),
+      ...Object.fromEntries(projectShowcases.map((p) => [`/projects/${p.slug}`, p.shortTitle])),
+    }
+    breadcrumbs.push({ '@type': 'ListItem', position: breadcrumbs.length + 1, name: currentProduct?.name || currentProject?.shortTitle || labels[path], item: url })
     graph.push({ '@type': 'BreadcrumbList', itemListElement: breadcrumbs })
   }
   const product = productDetails.find((item) => path === `/products/${item.family}/${item.slug}`)
   if (product) graph.push({ '@type': 'Product', name: product.name, description: product.intro, url })
+  const catalogSingle = catalogCategories.flatMap((c) => c.items.map((i) => ({ ...i, categorySlug: c.slug }))).find((i) => path === `/catalog/${i.categorySlug}/${i.slug}`)
+  if (catalogSingle) graph.push({ '@type': 'Product', name: catalogSingle.name, description: catalogSingle.description, url })
   if (path === '/services/consultancy' || path === '/services/industrial') {
     const consultancy = path === '/services/consultancy'
     graph.push({

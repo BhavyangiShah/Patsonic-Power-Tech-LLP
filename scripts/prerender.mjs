@@ -15,9 +15,18 @@ try {
   if (knownRoutes.length !== seoPaths.length || knownRoutes.some((route) => !seoPaths.includes(route))) {
     throw new Error('SEO pages and site routes do not match. Update src/content/seo.js.')
   }
-  const logoPath = (await vite.ssrLoadModule('/src/assets/patsonic-logo.png')).default
-  const logoAsset = (await readdir(path.join(output, 'assets'))).find((file) => /^patsonic-logo-.*\.png$/.test(file))
-  if (!logoAsset) throw new Error('Production artwork logo asset was not found.')
+  const builtAssets = await readdir(path.join(output, 'assets'))
+  const assetReplacements = builtAssets
+    .map((file) => {
+      const match = file.match(/^(.+)-[A-Za-z0-9_-]{8}\.(png|jpe?g|webp|svg)$/)
+      if (!match) return null
+      return [`/src/assets/${match[1]}.${match[2]}`, `/assets/${file}`]
+    })
+    .filter(Boolean)
+  if (!builtAssets.some((file) => /^patsonic-logo-.*\.png$/.test(file))) {
+    throw new Error('Production artwork logo asset was not found.')
+  }
+  const rewriteAssets = (html) => assetReplacements.reduce((acc, [from, to]) => acc.replaceAll(from, to), html)
   for (const route of [...seoPaths, '/404']) {
     const urlPath = route === '/' ? '/' : `${route}/`
     const seo = getSeo(route)
@@ -30,7 +39,7 @@ try {
       .replace(/<meta name="description"[^>]*\/>/, `<meta name="description" content="${escapeHtml(seo.description)}" />`)
       .replace(/<meta name="robots"[^>]*\/>/, `<meta name="robots" content="${escapeHtml(seo.robots)}" />`)
       .replace('</head>', `    ${canonical}\n    ${social}\n    ${schema}\n  </head>`)
-      .replace('<div id="root"></div>', `<div id="root">${rendered.replaceAll(logoPath, `/assets/${logoAsset}`)}</div>`)
+      .replace('<div id="root"></div>', `<div id="root">${rewriteAssets(rendered)}</div>`)
     const destination = route === '/404' ? path.join(output, '404.html') : path.join(output, route.slice(1), 'index.html')
     await mkdir(path.dirname(destination), { recursive: true })
     await writeFile(destination, html)

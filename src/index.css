@@ -16,7 +16,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { margin: 0; min-width: 0; }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -30,7 +30,7 @@ button:disabled { cursor: not-allowed; }
 ::selection { color: var(--ink); background: var(--selection); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
 [hidden] { display: none !important; }
-section, article, footer [id] { scroll-margin-top: 110px; }
+section, article, footer [id] { scroll-margin-top: 88px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

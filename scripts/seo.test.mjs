@@ -85,8 +85,8 @@ test('robots policy permits search while opting out named training crawlers', as
 test('service overview links to detailed industrial deliverables', async () => {
   const overview = await readFile('dist/services/index.html', 'utf8')
   const industrial = await readFile('dist/services/industrial/index.html', 'utf8')
-  assert.ok(overview.replaceAll('<!-- -->', '').includes('Explore software development support'))
+  assert.ok(overview.replaceAll('<!-- -->', '').includes('Explore electrical system design support'))
   assert.ok(overview.includes('href="/services/industrial"'))
-  assert.ok(!overview.includes('Sequence and control development'))
-  assert.ok(industrial.includes('Sequence and control development'))
+  assert.ok(!overview.includes('Single-line diagrams &amp; load calculations'))
+  assert.ok(industrial.includes('Single-line diagrams &amp; load calculations'))
 })

@@ -98,13 +98,193 @@ export function NetworkArt() {
 }
 
 export function ComponentsArt() {
-  return <div className="components-scene"><svg className="components-art" viewBox="50 70 495 380" role="img" aria-label="Industrial drive, coiled wiring and proximity sensor arriving in a component stack">
-    <ellipse className="component-shadow" cx="280" cy="396" rx="220" ry="36" /><path className="component-platform" d="m70 360 238-52 190 57-238 65Z" />
-    <g className="component-piece" style={{ '--slot': 0 }}><g transform="translate(116 102)"><path className="component-side" d="m120 0 25 16v217l-25-16Z" /><rect className="component-body" width="120" height="217" rx="8" /><rect className="component-display" x="14" y="20" width="92" height="49" rx="4" /><path className="component-signal" d="M24 49h17l8-13 9 19 10-12h25" />
-      {[0, 1, 2, 3, 4, 5].map((index) => <path className="component-detail" key={index} d={`M18 ${100 + index * 13}h84`} />)}<circle className="component-light" cx="25" cy="82" r="4" /><ArtworkBrand symbol x="80" y="175" width="24" height="30" /><path className="component-terminals" d="M23 212v22m19-22v22m19-22v22m19-22v22m19-22v22" />
-    </g></g>
-    <g className="component-piece" style={{ '--slot': 1 }}><g className="component-wire" fill="none">{[0, 1, 2, 3].map((index) => <ellipse key={index} cx="338" cy={333 - index * 12} rx="84" ry="36" />)}<path d="M257 299c-31-68 29-95 61-61M418 333c33 8 49-9 42-38" /></g><path className="component-terminals" d="m314 234 12 13m130 50-7-19" /></g>
-    <g className="component-piece" style={{ '--slot': 2 }}><g transform="translate(323 166) rotate(-17)"><path className="sensor-cable" d="M103 24c84-5 92 84 52 120" /><rect className="component-body" y="0" width="102" height="48" rx="10" /><ellipse className="component-side" cx="8" cy="24" rx="13" ry="24" /><ellipse className="sensor-face" cx="6" cy="24" rx="8" ry="17" /><path className="component-detail" d="M25 5v38m10-38v38m10-38v38m10-38v38" /><circle className="component-light" cx="81" cy="13" r="5" /></g></g>
+  const id = useId().replaceAll(':', '')
+  return <div className="components-scene"><svg className="components-art" viewBox="28 42 544 404" role="img" aria-label="Industrial components: industrial cable, industrial capacitor, industrial plug socket, and industrial reactor">
+    <defs>
+      <linearGradient id={`${id}-can`} x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stopColor="#c7daf0" />
+        <stop offset="32%" stopColor="#ffffff" />
+        <stop offset="68%" stopColor="#e6f0fa" />
+        <stop offset="100%" stopColor="#9ab7d9" />
+      </linearGradient>
+      <linearGradient id={`${id}-coil`} x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stopColor="#b85a24" />
+        <stop offset="36%" stopColor="#f2a25b" />
+        <stop offset="72%" stopColor="#d97532" />
+        <stop offset="100%" stopColor="#8f3f14" />
+      </linearGradient>
+      <linearGradient id={`${id}-core`} x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stopColor="#dbe8f7" />
+        <stop offset="100%" stopColor="#9fb6d1" />
+      </linearGradient>
+      <linearGradient id={`${id}-plug`} x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stopColor="#2673d9" />
+        <stop offset="100%" stopColor="#074bb5" />
+      </linearGradient>
+      <linearGradient id={`${id}-sheath`} x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stopColor="#35516f" />
+        <stop offset="100%" stopColor="#1f344d" />
+      </linearGradient>
+    </defs>
+
+    {/* Isometric base plate & soft light-theme halo */}
+    <ellipse className="component-shadow" cx="300" cy="390" rx="242" ry="40" />
+    <path className="component-platform" d="m46 346 254-60 254 60-254 68Z" />
+    <path className="component-grid-lines" d="M108 332 300 384M172 316 364 368M236 302 428 354M176 382 392 324M240 398 456 340M112 366 328 308" />
+
+    {/* Grounded contact shadows */}
+    <ellipse className="component-unit-shadow" cx="152" cy="336" rx="76" ry="15" />
+    <ellipse className="component-unit-shadow" cx="294" cy="322" rx="46" ry="11" />
+    <ellipse className="component-unit-shadow" cx="446" cy="332" rx="72" ry="14" />
+    <ellipse className="component-unit-shadow" cx="288" cy="380" rx="108" ry="16" />
+
+    {/* 4. Industrial Reactor (3-Phase Detuned Harmonic Block Reactor) */}
+    <g className="component-piece" style={{ '--slot': 0 }}>
+      <g transform="translate(68 118)">
+        {/* Mounting feet */}
+        <path className="reactor-steel" d="M8 184h144l8 16H0Z" />
+        <circle className="reactor-bolt" cx="16" cy="192" r="3" />
+        <circle className="reactor-bolt" cx="144" cy="192" r="3" />
+        {/* Top & bottom laminated iron yokes */}
+        <rect x="10" y="34" width="140" height="22" rx="3" fill={`url(#${id}-core)`} className="reactor-edge" />
+        <rect x="10" y="164" width="140" height="22" rx="3" fill={`url(#${id}-core)`} className="reactor-edge" />
+        <path className="reactor-laminations" d="M16 40h128M16 46h128M16 51h128M16 170h128M16 176h128M16 181h128" />
+        {/* 3 copper-wound vertical coils with air gaps */}
+        {[14, 60, 106].map((x, idx) => (
+          <g key={x}>
+            {/* Inner steel core limb peeking above/below coil */}
+            <rect x={x + 8} y="56" width="24" height="108" fill="#8ea7c4" />
+            {/* Wound coil block */}
+            <rect x={x} y="62" width="40" height="96" rx="5" fill={`url(#${id}-coil)`} stroke="#8f3f14" strokeWidth="1.4" />
+            {/* Winding wire lines */}
+            <path className="reactor-windings" d={`M${x + 2} 72h36M${x + 2} 84h36M${x + 2} 96h36M${x + 2} 108h36M${x + 2} 120h36M${x + 2} 132h36M${x + 2} 144h36`} />
+            {/* Subtle harmonic pulse strip */}
+            <rect className="reactor-flux" x={x + 6} y="68" width="28" height="84" rx="3" style={{ '--coil': idx }} />
+            {/* Top copper busbar terminal */}
+            <rect className="reactor-terminal" x={x + 13} y="8" width="14" height="26" rx="2" />
+            <circle className="reactor-bolt" cx={x + 20} cy="16" r="2.8" />
+          </g>
+        ))}
+        {/* Yoke clamp brackets */}
+        <rect className="reactor-clamp" x="6" y="31" width="10" height="28" rx="2" />
+        <rect className="reactor-clamp" x="144" y="31" width="10" height="28" rx="2" />
+      </g>
+    </g>
+
+    {/* 2. Industrial Capacitor (3-Phase Cylindrical Heavy-Duty Power Capacitor) */}
+    <g className="component-piece" style={{ '--slot': 1 }}>
+      <g transform="translate(254 96)">
+        {/* Terminal bushings on top */}
+        <rect className="cap-bushing" x="18" y="4" width="11" height="22" rx="3" />
+        <rect className="cap-bushing" x="34" y="0" width="11" height="26" rx="3" />
+        <rect className="cap-bushing" x="50" y="4" width="11" height="22" rx="3" />
+        <circle className="reactor-bolt" cx="23.5" cy="8" r="2.6" />
+        <circle className="reactor-bolt" cx="39.5" cy="4" r="2.6" />
+        <circle className="reactor-bolt" cx="55.5" cy="8" r="2.6" />
+        {/* Bottom mounting stud */}
+        <rect className="reactor-steel" x="34" y="206" width="12" height="18" rx="2" />
+        <rect className="reactor-clamp" x="28" y="203" width="24" height="5" rx="2" />
+        {/* Cylindrical body */}
+        <rect x="0" y="28" width="80" height="176" rx="12" fill={`url(#${id}-can)`} className="cap-outline" />
+        <ellipse cx="40" cy="28" rx="40" ry="12" fill="#f6faff" className="cap-outline" />
+        <ellipse cx="40" cy="194" rx="40" ry="10" fill="none" stroke="#9ab7d9" strokeWidth="1.2" opacity=".55" />
+        {/* Blue label header & animated kVAR charge indicator */}
+        <rect x="2" y="64" width="76" height="22" fill="#074bb5" opacity=".92" />
+        <text className="cap-label-text" x="40" y="79">kVAR</text>
+        <rect className="cap-meter-bg" x="20" y="100" width="40" height="44" rx="4" />
+        <rect className="cap-meter-fill" x="25" y="105" width="30" height="34" rx="2.5" />
+        <path className="cap-scale" d="M25 114h30M25 123h30M25 132h30" />
+        {/* Patsonic emblem */}
+        <ArtworkBrand symbol x="28" y="156" width="24" height="30" />
+      </g>
+    </g>
+
+    {/* 3. Industrial Plug Socket (IEC 60309 / CEE Blue Industrial Socket + Angled Plug) */}
+    <g className="component-piece" style={{ '--slot': 2 }}>
+      <g transform="translate(364 148)">
+        {/* Wall / panel mounting flange socket base */}
+        <rect className="socket-plate" x="0" y="34" width="78" height="84" rx="10" />
+        <circle className="reactor-bolt" cx="11" cy="45" r="2.6" />
+        <circle className="reactor-bolt" cx="67" cy="45" r="2.6" />
+        <circle className="reactor-bolt" cx="11" cy="107" r="2.6" />
+        <circle className="reactor-bolt" cx="67" cy="107" r="2.6" />
+        {/* Socket body cylinder */}
+        <circle className="socket-ring" cx="39" cy="76" r="28" />
+        <circle className="socket-inner" cx="39" cy="76" r="21" />
+        {/* 5-pin IEC 60309 receptacles (3P + N + PE) */}
+        <circle className="socket-hole" cx="39" cy="63" r="3.2" />
+        <circle className="socket-hole" cx="27" cy="73" r="3.2" />
+        <circle className="socket-hole" cx="51" cy="73" r="3.2" />
+        <circle className="socket-hole" cx="31" cy="87" r="3.2" />
+        <circle className="socket-hole" cx="47" cy="87" r="3.8" />
+        {/* Raised royal-blue hinged protective flap */}
+        <path className="socket-flap" d="M13 54c4-22 48-22 52 0l-4 10H17Z" />
+        <rect className="socket-hinge" x="28" y="29" width="22" height="8" rx="3" />
+
+        {/* Live mating pulse arcs */}
+        <path className="plug-arc" d="M78 66c6 4 6 16 0 20" />
+        <path className="plug-arc plug-arc-2" d="M84 61c9 7 9 23 0 30" />
+
+        {/* Matching Industrial Plug entering from right */}
+        <g transform="translate(96 42)">
+          {/* Curved flex cable tail */}
+          <path className="plug-flex" d="M64 34c26 0 30 34 18 70" />
+          {/* Metal contact pins */}
+          <path className="plug-pins-metal" d="M0 24h-12M0 34h-14M0 44h-12" />
+          {/* White collar & ribbed blue body */}
+          <rect x="0" y="10" width="22" height="48" rx="6" fill="#ffffff" stroke="#074bb5" strokeWidth="2" />
+          <rect x="20" y="14" width="44" height="40" rx="8" fill={`url(#${id}-plug)`} />
+          <path className="plug-ribs" d="M31 19v30M40 19v30M49 19v30" />
+          {/* Cable gland nut */}
+          <rect x="62" y="21" width="12" height="26" rx="4" fill="#d9e7f7" stroke="#074bb5" strokeWidth="1.6" />
+          <circle className="component-light plug-led" cx="11" cy="22" r="3" />
+        </g>
+      </g>
+    </g>
+
+    {/* 1. Industrial Cable (Coiled Multicore Armored Cable + Stripped Copper Cores) */}
+    <g className="component-piece" style={{ '--slot': 3 }}>
+      <g transform="translate(166 286)">
+        {/* Neatly coiled armored outer cable loops */}
+        <g fill="none">
+          {[0, 1, 2].map((ring) => (
+            <ellipse
+              key={ring}
+              cx="148"
+              cy={96 - ring * 10}
+              rx="102"
+              ry="29"
+              stroke={ring === 2 ? '#04b7a5' : `url(#${id}-sheath)`}
+              strokeWidth="10"
+            />
+          ))}
+          {/* Subtle live energy sheen along top loop */}
+          <ellipse className="cable-energy-flow" cx="148" cy="76" rx="102" ry="29" />
+        </g>
+
+        {/* Stripped cutaway lead pointing left-front showing 4 color-coded copper cores */}
+        <g transform="translate(6 56)">
+          {/* Outer dark sheath */}
+          <path d="M52 24C22 24 0 18 -14 8" fill="none" stroke={`url(#${id}-sheath)`} strokeWidth="20" strokeLinecap="round" />
+          {/* Metallic armor braid section */}
+          <path d="M3 16 -12 8" fill="none" stroke="#9ab7d9" strokeWidth="16" strokeLinecap="round" strokeDasharray="3 4" />
+          {/* Inner 4 colored insulated cores fanning out */}
+          <path d="M-12 8c-14-10-26-12-36-8" fill="none" stroke="#074bb5" strokeWidth="6" strokeLinecap="round" />
+          <path d="M-12 8c-16-2-28 0-39 7" fill="none" stroke="#04b7a5" strokeWidth="6" strokeLinecap="round" />
+          <path d="M-12 8c-14 6-24 14-32 22" fill="none" stroke="#f08a24" strokeWidth="6" strokeLinecap="round" />
+          <path d="M-12 8c-4 11-10 21-14 29" fill="none" stroke="#d93b3b" strokeWidth="6" strokeLinecap="round" />
+          {/* Bright bare copper conductor tips */}
+          <circle className="copper-tip" cx="-49" cy="0" r="3.4" />
+          <circle className="copper-tip" cx="-52" cy="15" r="3.4" />
+          <circle className="copper-tip" cx="-45" cy="31" r="3.4" />
+          <circle className="copper-tip" cx="-27" cy="38" r="3.4" />
+        </g>
+
+        {/* Right tail end cap */}
+        <path d="M248 88c16 0 28-8 32-22" fill="none" stroke={`url(#${id}-sheath)`} strokeWidth="10" strokeLinecap="round" />
+        <circle className="copper-tip" cx="280" cy="65" r="4.5" />
+      </g>
+    </g>
   </svg></div>
 }
 

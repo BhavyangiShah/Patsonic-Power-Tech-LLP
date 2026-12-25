@@ -21,26 +21,26 @@ main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-projec
 @media (hover: hover) {
   main :is(.product-card, .value-card, .detail-card, .scope-card, .industry-project, .photo-card, .principle, .process-step, .industry-card, .sector-cloud > a, .application-tags > span, .service-route-links > a):hover::before { transform: scale(1.16) rotate(8deg); }
 }
-main .product-grid .product-card.is-selected { background: linear-gradient(140deg, var(--night), var(--night-raised)); border-color: var(--night-line); }
+main .product-grid .product-card.is-selected { background: var(--card-selected); border-color: var(--brand-primary); box-shadow: 0 14px 32px var(--shadow); }
 main :is(.principle, .value-card, .process-step) { padding: 26px; }
 main .industry-card { padding: 22px; }.industry-card:hover { padding-left: 22px; }
 main :is(.principle p, .value-card p, .process-step p, .scope-card > p, .detail-card p, .industry-project .engineering-list > li, .scope-card .engineering-list > li) { color: var(--ink); }
-.service-list .service-item { padding-inline: 20px; margin-bottom: 12px; border: 1px solid var(--night-line); border-radius: 5px; background: radial-gradient(ellipse at 100% 0, var(--accent-soft), transparent 65%), linear-gradient(120deg, var(--night), var(--night-raised)); }
+.service-list .service-item { padding-inline: 20px; margin-bottom: 12px; border: 1px solid var(--line-blue); border-radius: 5px; background: radial-gradient(ellipse at 100% 0, var(--accent-soft), transparent 65%), linear-gradient(120deg, var(--paper), var(--surface-blue)); }
 .email-form-panel { background: radial-gradient(circle at 100% 0, var(--motif-primary), transparent 30%), linear-gradient(145deg, var(--surface-primary), var(--surface-accent)); border-radius: 5px; }
 .filter-toolbar { background: linear-gradient(110deg, var(--surface-primary), var(--surface-accent)); border: 1px solid var(--line); border-radius: 5px; }
 
 main .inline-link { gap: 16px; max-width: 100%; padding: 12px 17px; border: 1px solid var(--motif-primary); border-radius: 3px; background: linear-gradient(120deg, var(--surface-primary), var(--surface-accent)); color: var(--brand-accent-ink); line-height: 1.6; transition: background .9s, box-shadow .9s; }
 main .inline-link:hover { box-shadow: 0 8px 24px var(--shadow); }
-main :is(.services-section, .contact-section) .inline-link { color: var(--night-text); border-color: var(--orbit-line); background: linear-gradient(120deg, var(--night-raised), var(--night)); }
+main :is(.services-section, .contact-section) .inline-link { color: var(--brand-primary); border-color: var(--line-blue); background: linear-gradient(120deg, var(--paper), var(--surface-blue)); }
 
 .industry-select { position: relative; display: grid; align-content: start; gap: 10px; min-width: 0; font-size: var(--font-min); }
 .industry-select-control { position: relative; min-width: 0; }
 .industry-select-trigger { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 13px 15px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; font-size: var(--font-min); text-align: left; }
-.industry-select-trigger > span { flex: 1; min-width: 0; }.industry-select-trigger > .icon { width: 20px; height: 20px; color: var(--brand-accent-ink); flex-shrink: 0; }.industry-select-trigger > .icon:last-child { transition: rotate .7s; }.industry-select-trigger[aria-expanded=true] { border-color: var(--brand-accent); }.industry-select-trigger[aria-expanded=true] > .icon:last-child { rotate: 180deg; }
-.industry-options { position: absolute; z-index: 20; top: calc(100% + 10px); inset-inline: 0; padding: 8px; max-height: min(340px, 45svh, var(--option-space)); overflow-y: auto; overscroll-behavior: contain; background: var(--night); color: var(--night-text); border: 1px solid var(--orbit-line); border-radius: 5px; box-shadow: 0 18px 40px var(--shadow); scrollbar-color: var(--brand-accent) var(--night-raised); animation: industry-options-in .4s ease both; }
+.industry-select-trigger > span { flex: 1; min-width: 0; }.industry-select-trigger > .icon { width: 20px; height: 20px; color: var(--brand-accent-ink); flex-shrink: 0; }.industry-select-trigger > .icon:last-child { transition: rotate 1.25s; }.industry-select-trigger[aria-expanded=true] { border-color: var(--brand-accent); }.industry-select-trigger[aria-expanded=true] > .icon:last-child { rotate: 180deg; }
+.industry-options { position: absolute; z-index: 20; top: calc(100% + 10px); inset-inline: 0; padding: 8px; max-height: min(340px, 45svh, var(--option-space)); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); border: 1px solid var(--line-blue); border-radius: 5px; box-shadow: 0 18px 40px var(--shadow); scrollbar-color: var(--brand-accent) var(--surface-blue); animation: industry-options-in .4s ease both; }
 .industry-options.opens-above { top: auto; bottom: calc(100% + 10px); }
-.industry-options [role=option] { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 12px 14px; border: 1px solid transparent; background: transparent; color: var(--night-muted); text-align: left; font-size: var(--font-min); line-height: 1.6; }
-.industry-options [role=option].is-highlighted { color: var(--night-text); background: var(--night-raised); border-color: var(--night-line); }.industry-options [role=option][aria-selected=true] { color: var(--night); background: var(--brand-accent); }.industry-options .icon { width: 19px; height: 19px; }
+.industry-options [role=option] { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 12px 14px; border: 1px solid transparent; background: transparent; color: var(--ink); text-align: left; font-size: var(--font-min); line-height: 1.6; }
+.industry-options [role=option].is-highlighted { color: var(--brand-primary); background: var(--surface-blue); border-color: var(--line-blue); }.industry-options [role=option][aria-selected=true] { color: var(--ink); background: var(--brand-accent); font-weight: 600; }.industry-options .icon { width: 19px; height: 19px; }
 @keyframes industry-options-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
 
 .contact-detail > a.energy-action {

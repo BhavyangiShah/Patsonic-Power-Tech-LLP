@@ -1,0 +1,232 @@
+.clients-section {
+  background: var(--page-background-soft);
+  padding-block: 44px;
+  overflow: clip;
+  border-top: 1px solid var(--line);
+}
+
+.clients-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 26px;
+}
+
+.clients-heading h2 {
+  margin-top: 8px;
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -1.6px;
+}
+
+.clients-heading > p {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.clients-marquee-wrap {
+  display: grid;
+  gap: 16px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.clients-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.clients-track-forward {
+  animation: client-scroll-left 42s linear infinite;
+}
+
+.clients-track-reverse {
+  animation: client-scroll-right 46s linear infinite;
+}
+
+.clients-marquee-wrap:hover .clients-track {
+  animation-play-state: paused;
+}
+
+.clients-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.client-logo-card {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 92px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid var(--line-blue);
+  border-radius: 6px;
+  box-shadow: 0 6px 16px var(--shadow);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 1.1s, box-shadow 1.1s;
+}
+
+.client-logo-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--brand-primary);
+  box-shadow: 0 12px 24px rgba(7, 75, 181, 0.14);
+}
+
+.client-logo-card img {
+  display: block;
+  max-width: 100%;
+  max-height: 62px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.authorized-partners-section {
+  background: var(--page-background);
+  padding-block: 54px;
+  border-top: 1px solid var(--line);
+}
+
+.authorized-partners-wrap {
+  display: grid;
+  gap: 28px;
+}
+
+.authorized-partners-label {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.authorized-partners-label .eyebrow {
+  justify-self: start;
+}
+
+.authorized-partners-label h2 {
+  font-size: clamp(34px, 3.6vw, 52px);
+  letter-spacing: -1.8px;
+  line-height: 1.08;
+}
+
+.authorized-partners-label h2 em {
+  color: var(--brand-accent-ink);
+}
+
+.authorized-partners-label p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.authorized-partners-logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.partner-logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 148px;
+  padding: 28px 36px;
+  background: linear-gradient(145deg, #ffffff, #f2f8ff);
+  border: 1px solid var(--line-blue);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px var(--shadow);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 1.1s, box-shadow 1.1s;
+}
+
+.partner-logo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-primary);
+  box-shadow: 0 16px 34px rgba(7, 75, 181, 0.14);
+}
+
+.partner-logo-card img {
+  display: block;
+  max-height: 60px;
+  max-width: 280px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.partner-logo-cta {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-accent-ink);
+}
+
+@media (max-width: 680px) {
+  .authorized-partners-logos {
+    grid-template-columns: 1fr;
+  }
+  .partner-logo-card {
+    min-height: 124px;
+    padding: 22px 24px;
+  }
+}
+
+@keyframes client-scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes client-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .clients-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .client-logo-card {
+    width: 156px;
+    height: 78px;
+    padding: 10px 14px;
+  }
+  .client-logo-card img {
+    max-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-wrap {
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding-inline: 20px;
+  }
+  .clients-track {
+    animation: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+  .clients-group[aria-hidden='true'] {
+    display: none;
+  }
+  .clients-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+}
